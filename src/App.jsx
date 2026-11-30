@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { Suspense, lazy, useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -8,9 +8,10 @@ import Project from "./components/Project";
 import FAQ from "./components/FAQ";
 import Contact from "./components/Contact";
 import Blog from "./components/Blog";
-import BlogPost from "./components/BlogPost";
 import Footer from "./components/Footer";
-import ThankYou from "./components/ThankYou";
+// Ye pages alag file mein load hote hain, sirf jab khole jaayein (homepage halka rahe)
+const BlogPost = lazy(() => import("./components/BlogPost"));
+const ThankYou = lazy(() => import("./components/ThankYou"));
 
 // URL ka pehla hissa -> homepage ka section id
 // /services -> #services, /blog -> #blog, / -> #home
@@ -57,9 +58,9 @@ function HomePage() {
   );
 }
 
-export default function App() {
+// Saare pages (routes). App (browser) aur entry-server (build-time prerender) dono use karte hain.
+export function AppRoutes() {
   return (
-    <BrowserRouter>
       <div className="min-h-screen bg-ice-50">
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -71,11 +72,18 @@ export default function App() {
           <Route path="/contact" element={<HomePage />} />
           <Route path="/blog" element={<HomePage />} />
           <Route path="/blog/category/:categorySlug" element={<HomePage />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
-          <Route path="/thank-you" element={<ThankYou />} />
+          <Route path="/blog/:slug" element={<Suspense fallback={null}><BlogPost /></Suspense>} />
+          <Route path="/thank-you" element={<Suspense fallback={null}><ThankYou /></Suspense>} />
           <Route path="*" element={<HomePage />} />
         </Routes>
       </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

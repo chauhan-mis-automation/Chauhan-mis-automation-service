@@ -1,13 +1,6 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-P8LDNHGG');</script>
-    <!-- End Google Tag Manager -->
 
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -16,27 +9,46 @@
     <title>AI Automation &amp; Custom Software Development Company-Chauhan MIS</title>
     <meta name="description" content="Chauhan MIS offers AI automation, custom ERP &amp; CRM software, workflow automation, web development and business solutions to streamline operations and growth." />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Meta Pixel Code -->
+    <!--
+      Google Tag Manager + Meta Pixel (speed-optimized)
+      - dataLayer aur fbq turant ban jaate hain, isliye saare events (PageView, Lead)
+        record hote hain aur queue mein rehte hain.
+      - Asli scripts (gtm.js, fbevents.js) page load hone ke baad, visitor ke pehle
+        scroll/touch/click par ya 4 second baad load hoti hain, jo pehle ho.
+        Isse page jaldi khulta hai, tracking same rehti hai.
+    -->
     <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      // Google Tag Manager: dataLayer + start event
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+
+      // Meta Pixel: fbq stub (events queue mein jaate hain)
+      !function(f,n){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
       n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window);
       fbq('init', '2052981602003600');
       fbq('track', 'PageView');
+
+      (function () {
+        var loaded = false;
+        var events = ['scroll', 'touchstart', 'mousemove', 'keydown', 'click'];
+        function addScript(src) {
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = src;
+          document.head.appendChild(s);
+        }
+        function loadTracking() {
+          if (loaded) return;
+          loaded = true;
+          events.forEach(function (e) { window.removeEventListener(e, loadTracking, { passive: true }); });
+          addScript('https://www.googletagmanager.com/gtm.js?id=GTM-P8LDNHGG');
+          addScript('https://connect.facebook.net/en_US/fbevents.js');
+        }
+        events.forEach(function (e) { window.addEventListener(e, loadTracking, { passive: true }); });
+        window.addEventListener('load', function () { setTimeout(loadTracking, 4000); });
+      })();
     </script>
-    <!-- End Meta Pixel Code -->
   </head>
   <body>
     <!-- Google Tag Manager (noscript) -->

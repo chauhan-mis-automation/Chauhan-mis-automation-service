@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Phone, Mail, MapPin, MessageCircle, ArrowUpRight } from "lucide-react";
-import logo from "../assets/logo.jpeg";
+import logo from "../assets/logo.webp";
 import { CONTACT_INFO, SERVICES } from "../data/servicesData";
 
 const QUICK_LINKS = [
@@ -28,7 +28,7 @@ export default function Footer() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Brand */}
           <div>
-            <img src={logo} alt="Chauhan MIS Automation Services" className="h-12 w-auto" />
+            <img src={logo} alt="Chauhan MIS Automation Services" width="48" height="48" loading="lazy" decoding="async" className="h-12 w-auto" />
             <p className="mt-4 text-sm leading-relaxed text-ice-200/60 max-w-xs">
               We build AI Agents, Custom ERP, CRM, and high-performance business software
               that automates workflows and helps businesses scale with confidence.

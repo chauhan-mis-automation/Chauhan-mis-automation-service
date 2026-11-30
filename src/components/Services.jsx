@@ -1,9 +1,10 @@
-import { useCallback, useEffect } from "react";
+import { Suspense, lazy, useCallback, useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Check, ArrowRight, Sparkles } from "lucide-react";
 import { SERVICES } from "../data/servicesData";
-import ServiceModal from "./ServiceModal";
+// Popup ka code tabhi load ho jab pehli baar koi service khule (homepage halka rahe)
+const ServiceModal = lazy(() => import("./ServiceModal"));
 
 export default function Services() {
   const { serviceId } = useParams();
@@ -11,6 +12,8 @@ export default function Services() {
 
   // URL se service khulti hai: /services/ai-automation
   const active = SERVICES.find((s) => s.id === serviceId) || null;
+  const [modalLoaded, setModalLoaded] = useState(!!active);
+  if (active && !modalLoaded) setModalLoaded(true);
 
   const openService = (service) => navigate(`/services/${service.id}`, { state: { noScroll: true } });
   const closeService = useCallback(
@@ -92,13 +95,14 @@ export default function Services() {
                 className={`pointer-events-none absolute -top-10 -right-10 h-32 w-32 rounded-full bg-gradient-to-br ${service.accent} opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-20`}
               />
 
-              <motion.span
-                animate={{ scale: [1, 1.06, 1] }}
-                transition={{ duration: 2.6, repeat: Infinity, delay: i * 0.3, ease: "easeInOut" }}
-                className={`relative grid place-items-center h-11 w-11 rounded-xl ${service.iconBg} transition-transform duration-300 group-hover:scale-110`}
-              >
-                <service.icon size={20} />
-              </motion.span>
+              <span className="relative grid place-items-center h-11 w-11 transition-transform duration-300 group-hover:scale-110">
+                <span
+                  className={`anim-soft-pulse grid place-items-center h-11 w-11 rounded-xl ${service.iconBg}`}
+                  style={{ animationDelay: `${i * 0.3}s` }}
+                >
+                  <service.icon size={20} />
+                </span>
+              </span>
 
               <h3 className="relative mt-4 font-display text-base font-semibold text-navy-900">{service.title}</h3>
               <p className="relative mt-2 text-sm text-navy-900/60 leading-relaxed">{service.tagline}</p>
@@ -120,7 +124,11 @@ export default function Services() {
         </div>
       </div>
 
-      <ServiceModal service={active} onClose={closeService} />
+      {modalLoaded && (
+        <Suspense fallback={null}>
+          <ServiceModal service={active} onClose={closeService} />
+        </Suspense>
+      )}
     </section>
   );
 }

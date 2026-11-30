@@ -39,10 +39,15 @@ function FlowNode({ icon: Icon, n, title, desc, glow, big, i }) {
       transition={{ duration: 0.4, delay: i * 0.05 }}
       className="flex flex-col items-center text-center shrink-0 w-[150px] sm:w-[170px]"
     >
-      <motion.div
-        animate={{ boxShadow: [`0 0 0px 0px ${glow}`, `0 0 18px 5px ${glow}`, `0 0 0px 0px ${glow}`] }}
-        transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.15 }}
-        className={`relative grid place-items-center rounded-2xl border border-white/10 bg-navy-900 ${
+      <div
+        style={{
+          "--glow-color": glow,
+          "--glow-blur": "18px",
+          "--glow-spread": "5px",
+          "--glow-duration": "2.4s",
+          animationDelay: `${i * 0.15}s`,
+        }}
+        className={`anim-glow relative grid place-items-center rounded-2xl border border-white/10 bg-navy-900 ${
           big ? "h-16 w-16" : "h-14 w-14"
         }`}
       >
@@ -52,7 +57,7 @@ function FlowNode({ icon: Icon, n, title, desc, glow, big, i }) {
           </span>
         )}
         <Icon size={big ? 26 : 22} className="text-teal-400" />
-      </motion.div>
+      </div>
       <p className="mt-3 text-sm font-semibold text-white">{title}</p>
       {desc && <p className="mt-1 text-xs leading-relaxed text-ice-200/60">{desc}</p>}
     </motion.div>

@@ -3,14 +3,14 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
-import bookingProcess from "../assets/projects/booking-process.jpeg";
-import empPerformance from "../assets/projects/emp-performance-dashboard.jpeg";
-import orderManagement from "../assets/projects/order-management-dashboard.png";
-import paymentProcess from "../assets/projects/payment-process.jpeg";
-import salesMarketing from "../assets/projects/lead-management-crm.jpeg";
-import transportManagement from "../assets/projects/transport-management-dashboard.jpeg";
-import whatsappDashboard from "../assets/projects/whatsapp-crm-dashboard.jpeg";
-import whatsappFlow from "../assets/projects/whatsapp-automation-flow.jpeg";
+import bookingProcess from "../assets/projects/booking-process.webp";
+import empPerformance from "../assets/projects/emp-performance-dashboard.webp";
+import orderManagement from "../assets/projects/order-management-dashboard.webp";
+import paymentProcess from "../assets/projects/payment-process.webp";
+import salesMarketing from "../assets/projects/lead-management-crm.webp";
+import transportManagement from "../assets/projects/transport-management-dashboard.webp";
+import whatsappDashboard from "../assets/projects/whatsapp-crm-dashboard.webp";
+import whatsappFlow from "../assets/projects/whatsapp-automation-flow.webp";
 
 const PROJECTS = [
   {
@@ -82,7 +82,7 @@ function ProjectImages({ images, title }) {
   }, [images.length, paused]);
 
   if (images.length < 2) {
-    return <img src={images[0]} alt={title} className={IMG_CLASS} />;
+    return <img src={images[0]} alt={title} loading="lazy" decoding="async" width="1200" height="760" className={IMG_CLASS} />;
   }
 
   return (
@@ -96,6 +96,10 @@ function ProjectImages({ images, title }) {
           key={index}
           src={images[index]}
           alt={`${title} – screen ${index + 1}`}
+          loading="lazy"
+          decoding="async"
+          width="1200"
+          height="760"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}

@@ -82,3 +82,105 @@ html {
 .blog-article p { margin: 0.9rem 0; }
 .blog-article li { margin: 0.35rem 0; }
 .blog-article h2, .blog-article h3, .blog-article h4 { line-height: 1.3; }
+
+/* ================================================================== */
+/*  Speed: CSS animations (JavaScript ki jagah)                        */
+/*  Sirf transform/opacity animate hote hain, jo GPU par chalte hain   */
+/*  aur phone ka main thread busy nahi karte.                          */
+/* ================================================================== */
+
+/* Hero entrance */
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes hero-slide-up {
+  from { transform: translateY(22px); }
+  to   { transform: none; }
+}
+.hero-in {
+  animation: hero-fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 0.1s);
+}
+/* Heading + paragraph: sirf slide (opacity 0 nahi), taaki text turant dikhe (LCP) */
+.hero-slide {
+  animation: hero-slide-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 0.1s);
+}
+
+/* Typing dots (AI panel) */
+@keyframes dot-bounce {
+  0%, 100% { opacity: 0.3; transform: translateY(0); }
+  50%      { opacity: 1;   transform: translateY(-3px); }
+}
+.anim-dot { animation: dot-bounce 1.1s ease-in-out infinite; }
+
+/* Bars (Custom Software panel) */
+@keyframes bar-grow {
+  0%, 100% { transform: scaleY(0.4); }
+  50%      { transform: scaleY(1); }
+}
+.anim-bar { transform-origin: bottom; animation: bar-grow 2.2s ease-in-out infinite; }
+
+/* Browser line (Web Development panel) */
+@keyframes line-grow {
+  0%, 100% { transform: scaleX(0.43); }
+  50%      { transform: scaleX(1); }
+}
+.anim-line { transform-origin: left; animation: line-grow 2.4s ease-in-out infinite; }
+
+/* Grid cells (Gsuite panel) */
+@keyframes cell-glow {
+  0%, 100% { opacity: 0; }
+  50%      { opacity: 1; }
+}
+.anim-cell { animation: cell-glow 2s ease-in-out infinite; }
+
+/* Icon pulse (Services cards) */
+@keyframes soft-pulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.06); }
+}
+.anim-soft-pulse { animation: soft-pulse 2.6s ease-in-out infinite; }
+
+/* Glow ring (About + Process flow): shadow ek layer par, sirf opacity animate */
+.anim-glow { position: relative; }
+.anim-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 var(--glow-blur, 14px) var(--glow-spread, 3px) var(--glow-color, rgba(20, 184, 166, 0.35));
+  opacity: 0;
+  pointer-events: none;
+  animation: cell-glow var(--glow-duration, 2.6s) ease-in-out infinite;
+  animation-delay: inherit;
+}
+
+/* Jo log "reduce motion" setting use karte hain, unke liye loop animations band */
+@media (prefers-reduced-motion: reduce) {
+  .anim-dot, .anim-bar, .anim-line, .anim-cell, .anim-soft-pulse, .anim-glow::after,
+  .animate-float, .animate-marquee, .animate-marquee-slow {
+    animation: none;
+  }
+  .hero-in, .hero-slide { animation: none; }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Speed (mobile/tablet): bade blur glow ki jagah radial mask          */
+/*  Dikhne me wahi soft glow, lekin phone par paint bahut sasta.       */
+/*  Desktop (1024px+) par design bilkul pehle jaisa.                   */
+/* ------------------------------------------------------------------ */
+@media (max-width: 1023px) {
+  .rounded-full.blur-3xl,
+  .rounded-full.blur-2xl {
+    filter: none;
+    -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 35%, transparent 100%);
+  }
+  /* Lagbhag solid backgrounds par backdrop blur ka farak nahi dikhta, sirf speed kam karta hai */
+  .backdrop-blur {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

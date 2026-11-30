@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import logo from "../assets/logo.jpeg";
+import logo from "../assets/logo.webp";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -26,7 +26,7 @@ export default function Navbar() {
       <nav className="max-w-7xl mx-auto flex items-center justify-between px-6 lg:px-10 h-24">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-3 shrink-0">
-          <img src={logo} alt="Chauhan MIS Automation Services" className="h-16 lg:h-[4.5rem] w-auto" />
+          <img src={logo} alt="Chauhan MIS Automation Services" width="72" height="72" fetchPriority="high" className="h-16 lg:h-[4.5rem] w-auto" />
         </Link>
 
         {/* Desktop links */}

@@ -23,15 +23,6 @@ const STATS = [
   { value: "99%", label: "Client Satisfaction" },
 ];
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 22 },
-  show: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.55, delay: i * 0.1, ease: [0.22, 1, 0.36, 1] },
-  }),
-};
-
 function FloatingBadge({ icon: Icon, title, subtitle, className, delay = 0 }) {
   return (
     <motion.div
@@ -58,11 +49,10 @@ function TypingDots() {
   return (
     <div className="flex items-center gap-1">
       {[0, 1, 2].map((d) => (
-        <motion.span
+        <span
           key={d}
-          animate={{ opacity: [0.3, 1, 0.3], y: [0, -3, 0] }}
-          transition={{ duration: 1.1, repeat: Infinity, delay: d * 0.18 }}
-          className="h-1.5 w-1.5 rounded-full bg-blue-400"
+          className="anim-dot h-1.5 w-1.5 rounded-full bg-blue-400"
+          style={{ animationDelay: `${d * 0.18}s` }}
         />
       ))}
     </div>
@@ -74,12 +64,10 @@ function MiniBars() {
   return (
     <div className="flex items-end justify-between gap-1.5 h-10 w-full">
       {bars.map((h, i) => (
-        <motion.span
+        <span
           key={i}
-          initial={{ height: 6 }}
-          animate={{ height: [`${h * 0.4}%`, `${h}%`, `${h * 0.4}%`] }}
-          transition={{ duration: 2.2, repeat: Infinity, delay: i * 0.15, ease: "easeInOut" }}
-          className="w-1/6 rounded-t bg-gradient-to-t from-violet-500 to-violet-300"
+          className="anim-bar w-1/6 rounded-t bg-gradient-to-t from-violet-500 to-violet-300"
+          style={{ height: `${h}%`, animationDelay: `${i * 0.15}s` }}
         />
       ))}
     </div>
@@ -95,11 +83,7 @@ function MiniBrowser() {
         <span className="h-1.5 w-1.5 rounded-full bg-teal-400/70" />
       </div>
       <div className="p-2 space-y-1.5">
-        <motion.div
-          className="h-1.5 rounded bg-teal-400/40"
-          animate={{ width: ["30%", "70%", "30%"] }}
-          transition={{ duration: 2.4, repeat: Infinity }}
-        />
+        <div className="anim-line h-1.5 w-[70%] rounded bg-teal-400/40" />
         <div className="h-1.5 w-4/5 rounded bg-white/10" />
         <div className="h-1.5 w-3/5 rounded bg-white/10" />
       </div>
@@ -112,16 +96,17 @@ function MiniGrid() {
   return (
     <div className="grid grid-cols-3 gap-1 w-full">
       {cells.map((_, i) => (
-        <motion.span
+        <span
           key={i}
-          className="h-3 w-full rounded-[2px] border border-white/10 bg-white/[0.08]"
-          animate={
-            i === 1 || i === 4 || i === 7
-              ? { backgroundColor: ["rgba(255,255,255,0.08)", "rgba(245,158,11,0.7)", "rgba(255,255,255,0.08)"] }
-              : {}
-          }
-          transition={{ duration: 2, repeat: Infinity, delay: i * 0.25 }}
-        />
+          className="relative h-3 w-full overflow-hidden rounded-[2px] border border-white/10 bg-white/[0.08]"
+        >
+          {(i === 1 || i === 4 || i === 7) && (
+            <span
+              className="anim-cell absolute inset-0 bg-[rgba(245,158,11,0.7)]"
+              style={{ animationDelay: `${i * 0.25}s` }}
+            />
+          )}
+        </span>
       ))}
     </div>
   );
@@ -174,36 +159,27 @@ export default function Hero() {
       <div className="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-10 pt-8 sm:pt-10 pb-14 grid lg:grid-cols-2 gap-10 items-start">
         {/* Left: copy */}
         <div>
-          <motion.span
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={0}
-            className="inline-flex items-center gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 px-4 py-1.5 text-xs font-medium text-teal-500"
+          <span
+            style={{ "--i": 0 }}
+            className="hero-in inline-flex items-center gap-2 rounded-full border border-teal-500/30 bg-teal-500/10 px-4 py-1.5 text-xs font-medium text-teal-500"
           >
             AI-Powered. Future-Ready. Results-Driven.
-          </motion.span>
+          </span>
 
-          <motion.h1
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={1}
-            className="font-display mt-4 text-[2rem] leading-[1.15] sm:text-4xl sm:leading-[1.12] xl:text-[3.25rem] font-bold text-white"
+          <h1
+            style={{ "--i": 1 }}
+            className="hero-slide font-display mt-4 text-[2rem] leading-[1.15] sm:text-4xl sm:leading-[1.12] xl:text-[3.25rem] font-bold text-white"
           >
             Automate Your Business.
             <br />
             <span className="bg-gradient-to-r from-blue-500 to-violet-500 bg-clip-text text-transparent">
               Scale Smarter with AI Agents.
             </span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={2}
-            className="mt-4 max-w-lg text-[15px] leading-relaxed text-ice-200/80"
+          <p
+            style={{ "--i": 2 }}
+            className="hero-slide mt-4 max-w-lg text-[15px] leading-relaxed text-ice-200/80"
           >
             Chauhan MIS Automation Services builds AI Agents, Custom ERP, CRM,
             Production Planning, Order Management, and Dispatch Management
@@ -211,14 +187,11 @@ export default function Hero() {
             complex workflows, eliminates repetitive tasks, and helps
             businesses improve efficiency, reduce operational costs, and scale
             with confidence.
-          </motion.p>
+          </p>
 
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={3}
-            className="mt-6 flex flex-wrap gap-3 sm:gap-4"
+          <div
+            style={{ "--i": 3 }}
+            className="hero-in mt-6 flex flex-wrap gap-3 sm:gap-4"
           >
             <Link
               to="/services"
@@ -232,14 +205,11 @@ export default function Hero() {
             >
               View Our Work
             </Link>
-          </motion.div>
+          </div>
 
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            animate="show"
-            custom={4}
-            className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 max-w-lg"
+          <div
+            style={{ "--i": 4 }}
+            className="hero-in mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 max-w-lg"
           >
             {CHECKLIST.map((item) => (
               <div key={item} className="flex items-center gap-2.5">
@@ -247,7 +217,7 @@ export default function Hero() {
                 <p className="text-sm font-medium text-ice-50/90">{item}</p>
               </div>
             ))}
-          </motion.div>
+          </div>
         </div>
 
         {/* Right: services mini-showcase */}

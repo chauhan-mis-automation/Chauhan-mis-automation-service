@@ -113,13 +113,12 @@ export default function About() {
                 whileHover={{ y: -6 }}
                 className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:bg-white/[0.06] transition-colors"
               >
-                <motion.span
-                  animate={{ boxShadow: ["0 0 0px 0px rgba(20,184,166,0.4)", "0 0 14px 3px rgba(20,184,166,0.35)", "0 0 0px 0px rgba(20,184,166,0.4)"] }}
-                  transition={{ duration: 2.6, repeat: Infinity, delay: i * 0.2 }}
-                  className="grid place-items-center h-11 w-11 rounded-xl bg-teal-500/10 text-teal-400"
+                <span
+                  className="anim-glow grid place-items-center h-11 w-11 rounded-xl bg-teal-500/10 text-teal-400"
+                  style={{ animationDelay: `${i * 0.2}s` }}
                 >
                   <item.icon size={20} />
-                </motion.span>
+                </span>
                 <p className="mt-4 text-sm font-semibold text-white">{item.title}</p>
                 <p className="mt-1.5 text-xs leading-relaxed text-ice-200/60">{item.desc}</p>
               </motion.div>
